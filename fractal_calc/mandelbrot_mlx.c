@@ -46,8 +46,11 @@ void draw_mandelbrot(t_mlx *mlx) {
             double real = (x - WIDTH / 2) * mlx->zoom + mlx->x_offset;
             double imag = (y - HEIGHT / 2) * mlx->zoom + mlx->y_offset;
             int iter = mandelbrot(real, imag);
-
-            int color = (iter == MAX_ITER) ? 0x000000 : (iter * 0xFFFFFF / MAX_ITER);
+            int color;
+            if (iter == MAX_ITER)
+                color = 0x000000;
+            else
+                color = iter * 0xFFFFFF / MAX_ITER;
             put_pixel(mlx, x, y, color);
         }
     }
