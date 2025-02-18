@@ -1,0 +1,1 @@
+gcc mandelbrot_mlx.c ./mlx/libmlx_Linux.a -o mandelbrot -Imlx -Lmlx -lmlx_Linux -lX11 -lXext -lm
