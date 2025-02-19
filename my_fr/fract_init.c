@@ -6,6 +6,12 @@ static void	alloc_err(void)
 	exit(EXIT_FAILURE);
 }
 
+void	data_init(t_fractol *fractol)
+{
+	fractol->escape_value = 4.0;
+	fractol->iter_definition = 42;
+}
+
 // init mlx, events and hooks data
 void    fractol_init(t_fractol  *fractol)
 {
@@ -30,7 +36,7 @@ void    fractol_init(t_fractol  *fractol)
 												&fractol->img.bits_pp,
 												&fractol->img.line_len,
 												&fractol->img.endian);
-	events_init(fractol); //todo
-	data_init(fractol); //todo
+	// events_init(fractol); todo
+	data_init(fractol);
 
 }

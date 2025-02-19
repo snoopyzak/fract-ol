@@ -9,6 +9,15 @@
 #define ERROR_MSG "Enter either \n./fractol mandelbrot\nor\n./fractol julia <real> <imaginary>\n"
 #define WIDTH 800
 #define HEIGHT 800
+// #define MAX_ITER 500
+#define WHITE 0xFFFFFF
+#define BLACK 0x000000
+
+typedef struct s_complex
+{
+	double	real;
+	double	imaginary;
+}			t_complex;
 
 typedef struct s_img
 {
@@ -27,11 +36,17 @@ typedef struct s_fractol
 	t_img	img;
 
 	// todo: hooks
+	double	escape_value;
+	int		iter_definition;
 
 }			t_fractol;
 
-void    fractol_init(t_fractol  *fractol);
-double	map_scale(int pixel, int max_pixel, double min_coord, double max_coord);
+void    	fractol_init(t_fractol  *fractol);
+double		map_scale(int pixel, int max_pixel, double min_coord, double max_coord);
+t_complex	sum_cmplx(t_complex a, t_complex b);
+t_complex	square_cmplx(t_complex a);
+void		render_fractols(t_fractol *fractol);
+void		data_init(t_fractol *fractol);
 
 
 #endif
