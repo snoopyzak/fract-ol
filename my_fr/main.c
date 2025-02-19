@@ -11,5 +11,8 @@ int main(int ac, char **av)
 
 	}
 	else
-		ft_putstr_fd("Usage: ./fractol [mandelbrot | julia]\n", STDERR_FILENO);
+	{
+		ft_putstr_fd("Usage: ./fractol [mandelbrot | julia <real> <imaginary>]\n", STDERR_FILENO);
+		exit(EXIT_FAILURE);
+	}
 }
