@@ -31,6 +31,7 @@ typedef struct s_fractol
 }			t_fractol;
 
 void    fractol_init(t_fractol  *fractol);
+double	map_scale(int pixel, int max_pixel, double min_coord, double max_coord);
 
 
 #endif
