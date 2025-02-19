@@ -10,6 +10,9 @@ static void	data_init(t_fractol *fractol)
 {
 	fractol->escape_value = 4.0;
 	fractol->iter_definition = 42;
+	fractol->shift_x = 0.0;
+	fractol->shift_y = 0.0;
+	fractol->zoom = 1.0;
 }
 
 static void	events_init(t_fractol *fractol)
