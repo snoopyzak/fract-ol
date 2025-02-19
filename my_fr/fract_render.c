@@ -17,8 +17,8 @@ static void	handle_pixels(int x, int y, t_fractol *fractol)
 
 	z.real = 0.0;
 	z.imaginary = 0.0;
-	c.real = map_scale(x, WIDTH, -2.0, 2.0);
-	c.imaginary = map_scale(y, HEIGHT, -2.0, 2.0);
+	c.real = (map_scale(x, WIDTH, -2.0, 2.0) * fractol->zoom) + fractol->shift_x;
+	c.imaginary = (map_scale(y, HEIGHT, -2.0, 2.0) * fractol->zoom) + fractol->shift_y;
 	iter = 0;
 	while (iter < fractol->iter_definition)
 	{
