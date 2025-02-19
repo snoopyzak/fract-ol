@@ -1,7 +1,8 @@
 SRC = 	main.c 			\
 		fract_init.c	\
 		fract_render.c	\
-		math_utils.c
+		math_utils.c	\
+		event_handler.c
 OBJ = $(SRC:.c=.o)
 NAME = fract-ol
 LIB = libft/libft.a

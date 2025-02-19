@@ -5,6 +5,7 @@
 # include <stdio.h>
 # include <math.h>
 # include "minilibx-linux/mlx.h"
+# include <X11/X.h>
 
 #define ERROR_MSG "Enter either \n./fractol mandelbrot\nor\n./fractol julia <real> <imaginary>\n"
 #define WIDTH 800

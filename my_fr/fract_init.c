@@ -27,7 +27,7 @@ static void	events_init(t_fractol *fractol)
 	mlx_hook(fractol->mlx_window,
 			DestroyNotify,
 			StructureNotifyMask,
-			close_handler, // todo func
+			close_handle, // todo func
 			fractol);
 }
 
