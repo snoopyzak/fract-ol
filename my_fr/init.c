@@ -1,10 +1,36 @@
 #include "fractol.h"
 
+static void	alloc_err(void)
+{
+	ft_putstr_fd("Error: malloc failed\n", STDERR_FILENO);
+	exit(EXIT_FAILURE);
+}
+
 // init mlx, events and hooks data
 void    fractol_init(t_fractol  *fractol)
 {
-    fractol->mlx_connection = mlx_init();
-    if (fractol->mlx_connection == NULL)
-        alloc_err();
-    fractol->mlx_window = mlx_new_window(fractol->mlx_connection, WIDTH, HEIGHT, "fract-ol");
+	fractol->mlx_connection = mlx_init();
+	if (fractol->mlx_connection == NULL)
+		alloc_err();
+	fractol->mlx_window = mlx_new_window(fractol->mlx_connection, WIDTH, HEIGHT, fractol->name);
+	if (fractol->mlx_window == NULL)
+	{
+		mlx_destroy_display(fractol->mlx_connection);
+		free(fractol->mlx_connection);
+	}
+	fractol->img.img_ptr = mlx_new_image(fractol->mlx_connection, WIDTH, HEIGHT);
+	if (fractol->img.img_ptr == NULL)
+	{
+		mlx_destroy_window(fractol->mlx_connection, fractol->mlx_window);
+		mlx_destroy_display(fractol->mlx_connection);
+		free(fractol->mlx_connection);
+		alloc_err();
+	}
+	fractol->img.pixels_ptr = mlx_get_data_addr(fractol->img.img_ptr,
+												&fractol->img.bits_pp,
+												&fractol->img.line_len,
+												&fractol->img.endian);
+	events_init(fractol); //todo
+	data_init(fractol); //todo
+
 }

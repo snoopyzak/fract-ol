@@ -30,5 +30,7 @@ typedef struct s_fractol
 
 }			t_fractol;
 
+void    fractol_init(t_fractol  *fractol);
+
 
 #endif
