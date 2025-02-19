@@ -7,6 +7,8 @@
 # include "minilibx-linux/mlx.h"
 
 #define ERROR_MSG "Enter either \n./fractol mandelbrot\nor\n./fractol julia <real> <imaginary>\n"
+#define WIDTH 800
+#define HEIGHT 800
 
 typedef struct s_img
 {
@@ -21,7 +23,10 @@ typedef struct s_fractol
 {
 	void	*mlx_connection;
 	void	*mlx_window;
+	char	*name;
 	t_img	img;
+
+	// todo: hooks
 
 }			t_fractol;
 

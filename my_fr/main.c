@@ -4,10 +4,16 @@
 
 int main(int ac, char **av)
 {
+	t_fractol fractol;
+
 	if ((ac == 2 && !ft_strncmp(av[1], "mandelbrot", 10))
 		|| (ac == 4 && !ft_strncmp(av[1], "julia", 5)))
 	{
+		fractol.name = av[1];
 		// start the app
+		fractol_init(&fractol);
+		render_fractols(&fractol);
+		mlx_loop(fractol.mlx_connection);
 
 	}
 	else
