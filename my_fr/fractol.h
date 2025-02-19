@@ -46,7 +46,6 @@ double		map_scale(int pixel, int max_pixel, double min_coord, double max_coord);
 t_complex	sum_cmplx(t_complex a, t_complex b);
 t_complex	square_cmplx(t_complex a);
 void		render_fractols(t_fractol *fractol);
-void		data_init(t_fractol *fractol);
 
 
 #endif
