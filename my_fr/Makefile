@@ -3,7 +3,6 @@ OBJ = $(SRC:.c=.o)
 NAME = fract-ol
 LIB = libft/libft.a
 FLAGS = -Wall -Wextra -Werror
-MLX = -lmlx -X11 -lXext
 RM = rm -f
 CC = cc
 
@@ -11,7 +10,7 @@ all: $(NAME)
 
 $(NAME): $(OBJ)
 	@make -C libft
-	@$(CC) $(FLAGS) -o $(NAME) $(OBJ) $(LIB) $(MLX)
+	@$(CC) $(FLAGS) -o $(NAME) $(OBJ) $(LIB) -lmlx -lXext -lX11
 	@echo "Fract-ol is ready to use"
 
 clean:
