@@ -45,29 +45,46 @@ static void	handle_pixels(int x, int y, t_fractol *fractol)
 		if (((z.real * z.real) + (z.imaginary * z.imaginary)) > fractol->escape_value)
 		{
 			color = map_scale(iter, fractol->iter_definition, BLACK, WHITE);
+			my_pixel_put(x, y, color, &fractol->img);
+			return ;
+		}
+		iter++;
+	}
+	my_pixel_put(x, y, BLACK, &fractol->img);
+}
+
+static void ship_pixels(int x, int y, t_fractol *fractol)
+{
+	t_complex	z;
+	t_complex	c;
+	int			iter;
+	int			color;
+
+	z.real = (map_scale(x, WIDTH, -2.0, 2.0) * fractol->zoom) + fractol->shift_x;
+	z.imaginary = (map_scale(y, HEIGHT, -2.0, 2.0) * fractol->zoom) + fractol->shift_y;
+	fractal_choice(&z, &c, fractol);
+	iter = 0;
+	while (iter < fractol->iter_definition)
+	{
+		z.real = fabs(z.real);
+		z.imaginary = fabs(z.imaginary);
+		z = sum_cmplx(square_cmplx(z), c);
+		if (((z.real * z.real) + (z.imaginary * z.imaginary)) > fractol->escape_value)
+		{
+			color = map_scale(iter, fractol->iter_definition, BLACK, WHITE);
 			my_pixel_put(x, y, color, &fractol->img); // color based on iter
 			return ;
 		}
 		iter++;
 	}
-	my_pixel_put(x, y, BLACK, &fractol->img); // Inside Mandelbrot set, color it black
-}
-
-void	put_iterations(t_fractol *fractol)
-{
-	char	*iter_str;
-
-	iter_str = ft_itoa(fractol->iter_definition);
-	if (!iter_str)
-		return ;
-	mlx_string_put(fractol->mlx_connection, fractol->mlx_window, 20, 20, WHITE, iter_str);
-	free(iter_str);
+	my_pixel_put(x, y, BLACK, &fractol->img);
 }
 
 void	render_fractols(t_fractol *fractol)
 {
-	int x;
-	int y;
+	char	*iter_str;
+	int 	x;
+	int 	y;
 
 	y = -1;
 	while (++y < HEIGHT)
@@ -75,12 +92,19 @@ void	render_fractols(t_fractol *fractol)
 		x = -1;
 		while (++x < WIDTH)
 		{
-			handle_pixels(x, y, fractol);
+			if (!ft_strncmp(fractol->name, "burning_ship", 13))
+				ship_pixels(x, y, fractol);
+			else
+				handle_pixels(x, y, fractol);
 		}
 	}
 	mlx_put_image_to_window(fractol->mlx_connection,
 							fractol->mlx_window,
 							fractol->img.img_ptr,
 							0, 0);
-	put_iterations(fractol);
+	iter_str = ft_itoa(fractol->iter_definition);
+	if (!iter_str)
+		return ;
+	mlx_string_put(fractol->mlx_connection, fractol->mlx_window, 20, 20, WHITE, iter_str);
+	free(iter_str);
 }

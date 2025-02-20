@@ -15,7 +15,8 @@ int main(int ac, char **av)
 		mlx_loop(fractol.mlx_connection);
 	}
 	else if ((ac == 3 && !ft_strncmp(av[1], "mandelbrot", 10))
-			|| (ac == 3 && !ft_strncmp(av[1], "dendrite", 8)))
+			|| (ac == 3 && !ft_strncmp(av[1], "dendrite", 8))
+			|| (ac == 3 && !ft_strncmp(av[1], "burning_ship", 13)))
 	{
 		fractol.name = av[1];
 		fractol.iter_definition = ft_atoi(av[2]);
