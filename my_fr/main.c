@@ -10,12 +10,12 @@ int main(int ac, char **av)
 		fractol.iter_definition = ft_atoi(av[2]);
 		fractol.julia_real = ft_atodbl(av[3]);
 		fractol.julia_imaginary = ft_atodbl(av[4]);
-		// start the app
 		fractol_init(&fractol);
 		render_fractols(&fractol);
 		mlx_loop(fractol.mlx_connection);
 	}
-	else if (ac == 3 && !ft_strncmp(av[1], "mandelbrot", 10))
+	else if ((ac == 3 && !ft_strncmp(av[1], "mandelbrot", 10))
+			|| (ac == 3 && !ft_strncmp(av[1], "dendrite", 8)))
 	{
 		fractol.name = av[1];
 		fractol.iter_definition = ft_atoi(av[2]);

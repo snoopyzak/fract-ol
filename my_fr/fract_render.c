@@ -8,12 +8,17 @@ static void	my_pixel_put(int x, int y, int color, t_img *img)
 	*(unsigned int *)(img->pixels_ptr + offset) = color;
 }
 
-static void	mandel_or_julia(t_complex *z, t_complex *c, t_fractol *fractol)
+static void	fractal_choice(t_complex *z, t_complex *c, t_fractol *fractol)
 {
 	if (!ft_strncmp(fractol->name, "julia", 5))
 	{
 		c->real = fractol->julia_real;
 		c->imaginary = fractol->julia_imaginary;
+	}
+	else if (!ft_strncmp(fractol->name, "dendrite", 8))
+	{
+		c->real = 0;
+		c->imaginary = 1;
 	}
 	else
 	{
@@ -28,10 +33,12 @@ static void	handle_pixels(int x, int y, t_fractol *fractol)
 	t_complex	c;
 	int			iter;
 	int			color;
-
-	z.real = (map_scale(x, WIDTH, -2.0, 2.0) * fractol->zoom) + fractol->shift_x;
+	if (!ft_strncmp(fractol->name, "mandelbrot", 10))
+		z.real = (map_scale(x, WIDTH, -2.0, 2.0) * fractol->zoom) + fractol->shift_x;
+	else
+		z.real = (map_scale(x, WIDTH, 2.0, -2.0) * fractol->zoom) + fractol->shift_x;
 	z.imaginary = (map_scale(y, HEIGHT, -2.0, 2.0) * fractol->zoom) + fractol->shift_y;
-	mandel_or_julia(&z, &c, fractol);
+	fractal_choice(&z, &c, fractol);
 	iter = 0;
 	while (iter < fractol->iter_definition)
 	{
