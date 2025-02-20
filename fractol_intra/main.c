@@ -34,8 +34,8 @@ int	main(int ac, char **av)
 	}
 	else
 	{
-		ft_putstr_fd("Usage: \n./fractol mandelbrot <iterations>\n \
-			or\n./fractol julia <iterations> <real> <imaginary>\n",
+		ft_putstr_fd("Usage: \n./fractol mandelbrot <iterations>\n"
+			"or\n./fractol julia <iterations> <real> <imaginary>\n",
 			STDERR_FILENO);
 		exit(EXIT_FAILURE);
 	}
