@@ -12,26 +12,22 @@
 
 #include "fractol.h"
 
-int main(int ac, char **av)
+int	main(int ac, char **av)
 {
-	t_fractol fractol;
+	t_fractol	fractol;
 
-	if (ac == 5 && !ft_strncmp(av[1], "julia", 5))
-	{
-		fractol.name = av[1];
-		fractol.iter_definition = ft_atoi(av[2]);
-		fractol.julia_real = ft_atodbl(av[3]);
-		fractol.julia_imaginary = ft_atodbl(av[4]);
-		fractol_init(&fractol);
-		render_fractols(&fractol);
-		mlx_loop(fractol.mlx_connection);
-	}
-	else if ((ac == 3 && !ft_strncmp(av[1], "mandelbrot", 10))
+	if (ac == 5 && !ft_strncmp(av[1], "julia", 5)
+		|| (ac == 3 && !ft_strncmp(av[1], "mandelbrot", 10)
 			|| (ac == 3 && !ft_strncmp(av[1], "dendrite", 8))
-			|| (ac == 3 && !ft_strncmp(av[1], "burning_ship", 13)))
+		|| (ac == 3 && !ft_strncmp(av[1], "burning_ship", 13))))
 	{
 		fractol.name = av[1];
-		fractol.iter_definition = ft_atoi(av[2]);
+		fractol.iter_def = ft_atoi(av[2]);
+		if (!ft_strncmp(av[1], "julia", 5))
+		{
+			fractol.julia_real = ft_atodbl(av[3]);
+			fractol.julia_imaginary = ft_atodbl(av[4]);
+		}
 		fractol_init(&fractol);
 		render_fractols(&fractol);
 		mlx_loop(fractol.mlx_connection);

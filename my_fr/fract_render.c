@@ -46,17 +46,20 @@ static void	handle_pixels(int x, int y, t_fractol *fractol)
 	int			iter;
 	int			color;
 
-	z.real = (map_scale(x, WIDTH, -2.0, 2.0) * fractol->zoom) + fractol->shift_x;
-	z.imaginary = (map_scale(y, HEIGHT, -2.0, 2.0) * fractol->zoom) + fractol->shift_y;
+	z.real = (map_scale(x, WIDTH,
+				-2.0, 2.0) * fractol->zoom) + fractol->shift_x;
+	z.imaginary = (map_scale(y, HEIGHT,
+				-2.0, 2.0) * fractol->zoom) + fractol->shift_y;
 	fractal_choice(&z, &c, fractol);
 	iter = 0;
-	while (iter < fractol->iter_definition)
+	while (iter < fractol->iter_def)
 	{
 		// z = z^2 + c (keep iterating to find if converge / diverge)
 		z = sum_cmplx(square_cmplx(z), c);
-		if (((z.real * z.real) + (z.imaginary * z.imaginary)) > fractol->escape_value)
+		if (((z.real * z.real) + (z.imaginary * z.imaginary))
+			> fractol->escape_value)
 		{
-			color = map_scale(iter, fractol->iter_definition, BLACK, WHITE);
+			color = map_scale(iter, fractol->iter_def, BLACK, WHITE);
 			my_pixel_put(x, y, color, &fractol->img);
 			return ;
 		}
@@ -65,29 +68,31 @@ static void	handle_pixels(int x, int y, t_fractol *fractol)
 	my_pixel_put(x, y, BLACK, &fractol->img);
 }
 
-static void ship_pixels(int x, int y, t_fractol *fractol)
+static void	ship_pixels(int x, int y, t_fractol *fractol)
 {
 	t_complex	z;
 	t_complex	c;
-	int			iter;
-	int			color;
+	int			itr_clr[2];
 
-	z.real = (map_scale(x, WIDTH, -2.0, 2.0) * fractol->zoom) + fractol->shift_x;
-	z.imaginary = (map_scale(y, HEIGHT, -2.0, 2.0) * fractol->zoom) + fractol->shift_y;
+	z.real = (map_scale(x, WIDTH,
+				-2.0, 2.0) * fractol->zoom) + fractol->shift_x;
+	z.imaginary = (map_scale(y, HEIGHT,
+				-2.0, 2.0) * fractol->zoom) + fractol->shift_y;
 	fractal_choice(&z, &c, fractol);
-	iter = 0;
-	while (iter < fractol->iter_definition)
+	itr_clr[0] = 0;
+	while (itr_clr[0] < fractol->iter_def)
 	{
 		z.real = fabs(z.real);
 		z.imaginary = fabs(z.imaginary);
 		z = sum_cmplx(square_cmplx(z), c);
-		if (((z.real * z.real) + (z.imaginary * z.imaginary)) > fractol->escape_value)
+		if (((z.real * z.real) + (z.imaginary * z.imaginary))
+			> fractol->escape_value)
 		{
-			color = map_scale(iter, fractol->iter_definition, BLACK, WHITE);
-			my_pixel_put(x, y, color, &fractol->img); // color based on iter
+			itr_clr[1] = map_scale(itr_clr[0], fractol->iter_def, BLACK, WHITE);
+			my_pixel_put(x, y, itr_clr[1], &fractol->img); // color based on iteration count
 			return ;
 		}
-		iter++;
+		itr_clr[0]++;
 	}
 	my_pixel_put(x, y, BLACK, &fractol->img);
 }
@@ -95,8 +100,8 @@ static void ship_pixels(int x, int y, t_fractol *fractol)
 void	render_fractols(t_fractol *fractol)
 {
 	char	*iter_str;
-	int 	x;
-	int 	y;
+	int		x;
+	int		y;
 
 	y = -1;
 	while (++y < HEIGHT)
@@ -111,12 +116,12 @@ void	render_fractols(t_fractol *fractol)
 		}
 	}
 	mlx_put_image_to_window(fractol->mlx_connection,
-							fractol->mlx_window,
-							fractol->img.img_ptr,
-							0, 0);
-	iter_str = ft_itoa(fractol->iter_definition);
+		fractol->mlx_window,
+		fractol->img.img_ptr, 0, 0);
+	iter_str = ft_itoa(fractol->iter_def);
 	if (!iter_str)
 		return ;
-	mlx_string_put(fractol->mlx_connection, fractol->mlx_window, 20, 20, WHITE, iter_str);
+	mlx_string_put(fractol->mlx_connection,
+		fractol->mlx_window, 20, 20, WHITE, iter_str);
 	free(iter_str);
 }
