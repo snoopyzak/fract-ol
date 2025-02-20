@@ -31,12 +31,19 @@ int	key_handle(int keysym, t_fractol *fractol)
 
 int	mouse_handle(int button, int x, int y, t_fractol *fractol)
 {
-	(void)x;
-	(void)y;
+	double	mouse_x;
+	double	mouse_y;
+	double	zoom_factor;
+
+	mouse_x = (map_scale(x, WIDTH, -2.0, 2.0) * fractol->zoom) + fractol->shift_x;
+	mouse_y = (map_scale(y, HEIGHT, -2.0, 2.0) * fractol->zoom) + fractol->shift_y;
 	if (button == 5)
 		fractol->zoom *= 1.1;
 	else if (button == 4)
 		fractol->zoom /= 1.1;
+	zoom_factor = fractol->zoom;
+	fractol->shift_x = mouse_x - (map_scale(x, WIDTH, -2.0, 2.0) * zoom_factor);
+	fractol->shift_y = mouse_y - (map_scale(y, HEIGHT, -2.0, 2.0) * zoom_factor);
 	render_fractols(fractol);
 	return (0);
 }
