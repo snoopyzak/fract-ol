@@ -20,8 +20,8 @@
 # include <X11/X.h>
 # include <X11/keysym.h>
 
-# define ERROR_MSG "Usage: \n./fractol mandelbrot <iterations>\n \
-					or\n./fractol julia <iterations> <real> <imaginary>\n"
+# define ERROR_MSG "Usage: \n./fractol mandelbrot <iterations>\n" \
+					"or\n./fractol julia <iterations> <real> <imaginary>\n"
 # define WIDTH 800
 # define HEIGHT 800
 # define WHITE 0xFFFFFF
