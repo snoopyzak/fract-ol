@@ -23,6 +23,11 @@ t_complex	square_cmplx(t_complex a)
 	return (int_partult);
 }
 
+double	complex_abs(t_complex z)
+{
+	return (sqrt(z.real * z.real + z.imaginary * z.imaginary));
+}
+
 double	ft_atodbl(const char *str)
 {
 	long	int_part;

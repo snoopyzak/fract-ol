@@ -9,6 +9,7 @@
 # include <X11/keysym.h>
 
 #define ERROR_MSG "Usage: \n./fractol mandelbrot <iterations>\nor\n./fractol julia <iterations> <real> <imaginary>\n"
+#define ABS(Value) ((Value > 0) * (Value) + (Value < 0) * (-Value))
 #define WIDTH 800
 #define HEIGHT 800
 // #define MAX_ITER 500
@@ -51,10 +52,12 @@ void    	fractol_init(t_fractol  *fractol);
 double		map_scale(int pixel, int max_pixel, double min_coord, double max_coord);
 t_complex	sum_cmplx(t_complex a, t_complex b);
 t_complex	square_cmplx(t_complex a);
+double		complex_abs(t_complex z);
 double		ft_atodbl(const char *str);
 void		render_fractols(t_fractol *fractol);
 int			key_handle(int keysym, t_fractol *fractol);
 int			close_handle(t_fractol *fractol);
 int			mouse_handle(int button, int x, int y, t_fractol *fractol);
+// void		ship_pixels(int x, int y, t_fractol *fractol);
 
 #endif

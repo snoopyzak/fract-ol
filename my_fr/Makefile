@@ -14,7 +14,7 @@ all: $(NAME)
 
 $(NAME): $(OBJ)
 	@make -C libft
-	@$(CC) $(FLAGS) -o $(NAME) $(OBJ) $(LIB) -lmlx -lXext -lX11
+	@$(CC) $(FLAGS) -o $(NAME) $(OBJ) $(LIB) -lmlx -lXext -lX11 -lm
 	@echo "fractol is ready to use"
 
 clean:
