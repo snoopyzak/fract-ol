@@ -33,10 +33,8 @@ static void	handle_pixels(int x, int y, t_fractol *fractol)
 	t_complex	c;
 	int			iter;
 	int			color;
-	if (!ft_strncmp(fractol->name, "mandelbrot", 10))
-		z.real = (map_scale(x, WIDTH, -2.0, 2.0) * fractol->zoom) + fractol->shift_x;
-	else
-		z.real = (map_scale(x, WIDTH, 2.0, -2.0) * fractol->zoom) + fractol->shift_x;
+
+	z.real = (map_scale(x, WIDTH, -2.0, 2.0) * fractol->zoom) + fractol->shift_x;
 	z.imaginary = (map_scale(y, HEIGHT, -2.0, 2.0) * fractol->zoom) + fractol->shift_y;
 	fractal_choice(&z, &c, fractol);
 	iter = 0;
