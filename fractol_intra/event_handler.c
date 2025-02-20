@@ -34,9 +34,9 @@ int	key_handle(int keysym, t_fractol *fractol)
 	else if (keysym == XK_Down)
 		fractol->shift_y += (0.5 * fractol->zoom);
 	else if (keysym == XK_plus || keysym == 112)
-		fractol->iter_definition += 10;
+		fractol->iter_def += 10;
 	else if (keysym == XK_minus || keysym == 109)
-		fractol->iter_definition -= 10;
+		fractol->iter_def -= 10;
 	render_fractols(fractol);
 	return (0);
 }
