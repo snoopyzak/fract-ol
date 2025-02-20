@@ -8,7 +8,7 @@
 # include <X11/X.h>
 # include <X11/keysym.h>
 
-#define ERROR_MSG "Enter either \n./fractol mandelbrot\nor\n./fractol julia <real> <imaginary>\n"
+#define ERROR_MSG "Usage: \n./fractol mandelbrot <iterations>\nor\n./fractol julia <iterations> <real> <imaginary>\n"
 #define WIDTH 800
 #define HEIGHT 800
 // #define MAX_ITER 500
@@ -43,12 +43,15 @@ typedef struct s_fractol
 	double	shift_x;
 	double	shift_y;
 	double	zoom;
+	double	julia_real;
+	double	julia_imaginary;
 }			t_fractol;
 
 void    	fractol_init(t_fractol  *fractol);
 double		map_scale(int pixel, int max_pixel, double min_coord, double max_coord);
 t_complex	sum_cmplx(t_complex a, t_complex b);
 t_complex	square_cmplx(t_complex a);
+double		ft_atodbl(const char *str);
 void		render_fractols(t_fractol *fractol);
 int			key_handle(int keysym, t_fractol *fractol);
 int			close_handle(t_fractol *fractol);

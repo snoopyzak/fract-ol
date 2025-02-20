@@ -9,7 +9,6 @@ static void	alloc_err(void)
 static void	data_init(t_fractol *fractol)
 {
 	fractol->escape_value = 4.0;
-	fractol->iter_definition = 42;
 	fractol->shift_x = 0.0;
 	fractol->shift_y = 0.0;
 	fractol->zoom = 1.0;
@@ -20,17 +19,17 @@ static void	events_init(t_fractol *fractol)
 	mlx_hook(fractol->mlx_window,
 			KeyPress,
 			KeyPressMask,
-			key_handle, // todo func
+			key_handle,
 			fractol);
 	mlx_hook(fractol->mlx_window,
 			ButtonPress,
 			ButtonPressMask,
-			mouse_handle, // todo func
+			mouse_handle,
 			fractol);
 	mlx_hook(fractol->mlx_window,
 			DestroyNotify,
 			StructureNotifyMask,
-			close_handle, // todo func
+			close_handle,
 			fractol);
 }
 
@@ -60,5 +59,4 @@ void    fractol_init(t_fractol  *fractol)
 												&fractol->img.endian);
 	events_init(fractol);
 	data_init(fractol);
-
 }
