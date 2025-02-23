@@ -32,11 +32,9 @@ int	main(int ac, char **av)
 		render_fractols(&fractol);
 		mlx_loop(fractol.mlx_connection);
 	}
-	else
-	{
-		ft_putstr_fd("Usage: \n./fractol mandelbrot <iterations>\n"
-			"or\n./fractol julia <iterations> <real> <imaginary>\n",
-			STDERR_FILENO);
-		exit(EXIT_FAILURE);
-	}
+	ft_putstr_fd("Usage: \n./fractol mandelbrot <iterations>\n"
+		"or\n./fractol julia <iterations> <real> <imaginary>\n"
+		"bonus: ./fractol [dendrite | burning_ship] <iterations>\n",
+		STDERR_FILENO);
+	exit(EXIT_FAILURE);
 }
